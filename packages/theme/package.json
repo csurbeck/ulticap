@@ -1,0 +1,13 @@
+{
+  "name": "@ulticap/theme",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./fonts.css": "./fonts.css"
+  },
+  "dependencies": {
+    "@fontsource-variable/cabin": "^5.3.1",
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/eb-garamond": "^5.3.1"
+  }
+}

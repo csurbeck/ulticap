@@ -1,0 +1,886 @@
+:root {
+  color-scheme: light;
+  --ink: #23211f;
+  --quiet: #66615b;
+  --line: #d9d5cf;
+  --blue: #2c4a6b; /* links, selection and the main button */
+  --blue-dark: #1e354f;
+  --error: #a3271c;
+  color: var(--ink);
+  background: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+/* The serif runs small, so body text is set a size up. */
+body {
+  margin: 0;
+  font: 400 1.25rem/1.55 var(--font-serif);
+  font-variant-numeric: lining-nums;
+}
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 6rem;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.15;
+}
+h1 {
+  font-size: 2.75rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.625rem;
+}
+a {
+  color: var(--blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+/* Everything that belongs to the app rather than the recipe. The sans runs larger than the serif, so it is set smaller. */
+button,
+small,
+.bar a,
+.quiet,
+.field,
+.inline,
+.scale,
+.error,
+[role="status"] {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+}
+small,
+.quiet,
+.field,
+[role="status"] {
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+.error {
+  margin: 0.25rem 0 0;
+  color: var(--error);
+}
+.error:empty {
+  display: none;
+}
+
+/* Short asides in the accent italic. It is fine and small, so it is set larger and heavier. */
+h3,
+legend,
+figcaption,
+.category,
+.facts > span,
+.recipes a span,
+::placeholder {
+  font-family: var(--font-accent);
+  font-size: 1.375rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Controls */
+button {
+  color: var(--blue);
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  padding: 0.3rem 0.5rem;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  color: var(--blue-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+button.primary {
+  color: #fff;
+  background: var(--blue);
+  padding: 0.5rem 1.1rem;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased; /* macOS thickens light text on dark */
+}
+button.primary:hover:not(:disabled) {
+  color: #fff;
+  background: var(--blue-dark);
+  text-decoration: none;
+}
+input:not([type="checkbox"], [type="radio"]),
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  font: 400 1.25rem/1.5 var(--font-serif);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #948e86;
+  border-radius: 0;
+  padding: 0.3rem 0.1rem;
+}
+textarea {
+  display: block;
+  resize: vertical;
+  field-sizing: content;
+  min-height: 2.5rem;
+}
+::placeholder {
+  color: #6f6962;
+  opacity: 1;
+}
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+input[type="checkbox"] {
+  accent-color: var(--blue);
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* Page bar */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2.5rem 0;
+}
+.bar.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 1rem 0;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.bar [role="status"] {
+  flex: 1;
+  text-align: right;
+  line-height: 1.2;
+}
+
+/* Recipe list, set like a contents page */
+.recipes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.recipes li {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+.recipes a {
+  flex: 1;
+  min-width: 0;
+  padding: 1.1rem 0;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.recipes strong {
+  font-size: 1.625rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.recipes a:hover strong {
+  color: var(--blue);
+}
+.recipes a span {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--quiet);
+}
+.recipes a small {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+/* Folders, tags and search */
+.library .browse {
+  margin-bottom: 1.5rem;
+}
+.library section {
+  padding: 0;
+}
+.library [role="status"]:empty {
+  display: none;
+}
+.library [role="status"] {
+  margin: 1.25rem 0 0;
+}
+.library .recipes {
+  margin-top: 0.75rem;
+}
+.place {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-top: 2rem;
+  overflow-wrap: anywhere;
+}
+.links {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-right: -0.5rem;
+}
+.links a {
+  padding: 0.3rem 0.5rem;
+}
+.place .links {
+  margin-left: -0.5rem;
+}
+.browse h2 {
+  font-size: 1.25rem;
+}
+.browse ul {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.browse ul + .add {
+  margin: 0.35rem 0 2.25rem;
+  padding-left: 0;
+}
+.browse li button {
+  padding: 0.35rem 0;
+  color: var(--quiet);
+  text-align: left;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.browse li button:is([aria-current], [aria-pressed="true"]) {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.tag-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+.browse .reveal {
+  padding-left: 0;
+}
+.browse:not(.open) .choices {
+  display: none;
+}
+.browse .choices {
+  margin-top: 1rem;
+}
+
+/* The list beside the open recipe. Each side scrolls on its own. Same breakpoint as useSideBySide. */
+@media screen and (min-width: 48rem) {
+  .panels {
+    display: flex;
+    flex-direction: column;
+    max-width: 100rem;
+    height: 100dvh;
+    padding: 0 1.5rem;
+  }
+  .panels > .bar {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .panels > .bar h1 {
+    font-size: 2rem;
+  }
+  .panels .library {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: clamp(15rem, 30%, 21rem) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .panels .side,
+  .panels .detail {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .panels .side {
+    margin-left: -0.75rem;
+    /* No top padding, or rows would show above the search box as it sticks. Bottom: room for the last row's menu. */
+    padding: 0 1rem 7rem 0.75rem;
+    border-right: 1px solid var(--line);
+  }
+  .panels .browse {
+    margin-top: 1.25rem;
+  }
+  .panels [type="search"] {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #fff;
+    box-shadow: 0 0.5rem 0 0.75rem #fff; /* a clear band around it, as wide as the highlighted row */
+  }
+  .panels .recipes a {
+    scroll-margin: 4rem 0 1rem; /* clear of the search box */
+  }
+  .panels .detail {
+    padding: 0 0.5rem 5rem 2.5rem;
+  }
+  .panels .detail:focus-visible {
+    outline-offset: -2px;
+  }
+  .panels .detail > .bar {
+    justify-content: flex-end;
+    padding: 1.25rem 0 0.5rem;
+  }
+  .panels .detail .reading {
+    max-width: 60rem;
+  }
+  .panels .recipes li {
+    gap: 0;
+    margin: 0 -0.75rem;
+    padding-left: 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .panels .recipes li:has([aria-current]) {
+    background: #f5f2ed;
+    box-shadow: inset 3px 0 var(--blue);
+  }
+  .panels .recipes a {
+    padding: 0.85rem 0;
+  }
+  .panels .recipes strong {
+    font-size: 1.3125rem;
+  }
+  .panels .recipes a span {
+    font-size: 1.1875rem;
+    line-height: 1.25;
+  }
+}
+/* Wide enough for sections and tags to have a column too. */
+@media screen and (min-width: 80rem) {
+  .panels .library {
+    grid-template-columns: 11.5rem 21rem minmax(0, 1fr);
+  }
+  .panels .side {
+    display: contents;
+  }
+  .panels .browse,
+  .panels .results {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0;
+    padding: 1.5rem 1rem 7rem 0.25rem;
+    border-right: 1px solid var(--line);
+  }
+  .panels .results {
+    padding: 0 1rem 7rem 1.25rem;
+  }
+  .panels .results [type="search"] {
+    margin-top: 1.5rem;
+  }
+  .panels .browse .reveal {
+    display: none;
+  }
+  .panels .browse .choices {
+    display: block;
+    margin: 0;
+  }
+}
+.filed {
+  margin: 1rem 0 0;
+}
+
+/* Builder dialog */
+dialog {
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 2.5rem;
+  color: inherit;
+  border: 0;
+  border-radius: 4px;
+}
+dialog::backdrop {
+  background: rgb(35 33 31 / 0.45);
+}
+dialog h2 {
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  font-weight: 400;
+}
+fieldset {
+  margin: 2rem 0 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  padding: 0 0 0.5rem;
+}
+.choice {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  cursor: pointer;
+}
+.choice:has(:disabled) {
+  cursor: default;
+}
+.choice input {
+  flex: none;
+  margin: 0.4rem 0 0;
+}
+.choice strong,
+.choice small {
+  display: block;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.actions .delete {
+  margin-right: auto;
+  padding-left: 0;
+  color: var(--error);
+}
+dialog .field + .error {
+  margin-bottom: 1.25rem;
+}
+dialog .field + .field {
+  margin-top: 1.25rem;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin: 0.25rem 0 1.25rem;
+  overflow-wrap: anywhere;
+}
+.add-tag {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.add-tag button {
+  flex: none;
+}
+
+/* Editor */
+.field {
+  display: block;
+}
+.inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.tools {
+  position: relative;
+}
+.handle,
+.dots {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.5rem;
+  padding: 0;
+  color: var(--quiet);
+}
+.handle {
+  cursor: grab;
+  touch-action: none; /* so a finger drags the row instead of scrolling */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+[role="menu"] {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1;
+  width: max-content;
+  min-width: 9rem;
+  padding: 0.4rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgb(35 33 31 / 0.12);
+}
+[role="menuitem"] {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  color: var(--ink);
+  text-align: left;
+}
+[role="menuitem"]:last-child {
+  color: var(--error);
+}
+.dragging {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dragging .handle {
+  cursor: grabbing;
+}
+.dragging .row {
+  transition: transform 150ms ease;
+}
+.dragging .row.dragged {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  box-shadow: 0 0 0 0.5rem #fff, 0 0.25rem 1.25rem 0.5rem rgb(35 33 31 / 0.16);
+  transition: none;
+}
+@media (pointer: coarse) {
+  .handle,
+  .dots {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dragging .row {
+    transition: none;
+  }
+}
+/* Read by screen readers only. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.add {
+  padding-left: 0;
+}
+
+/* Editing in place. The page keeps its printed look; text just takes a cursor. */
+.text {
+  display: block;
+  white-space: pre-wrap;
+}
+.editing .text {
+  cursor: text;
+  border-radius: 2px;
+}
+.editing .text:focus,
+.editing .text:focus-visible {
+  outline: none;
+  background: #f6f3ed;
+  box-shadow: 0 0 0 0.3rem #f6f3ed;
+}
+.text[data-empty]::before {
+  content: attr(data-placeholder);
+  color: #8a847c;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 600;
+  pointer-events: none;
+}
+.editing .lines li,
+.editing .steps li {
+  position: relative;
+}
+/* The hanging indent moves onto the text, so its highlight lines up with the words. */
+ul.editing.lines li:not(.heading-line) {
+  padding-left: 0;
+  text-indent: 0;
+}
+ul.editing.lines li:not(.heading-line) .text {
+  padding-left: 1.25rem;
+  text-indent: -1.25rem;
+}
+ul.editing.lines li:not(.heading-line) .tools {
+  left: -1.85rem;
+}
+.editing .row .tools {
+  position: absolute;
+  top: 0;
+  left: -1.85rem;
+  text-indent: 0;
+  opacity: 0;
+}
+.editing .steps .row .tools {
+  left: -3.6rem;
+}
+.editing .row:is(:hover, :focus-within) .tools,
+.editing .row .tools:has([aria-expanded="true"]) {
+  opacity: 1;
+}
+.editing .row .handle {
+  width: 1.6rem;
+  height: 1.9rem;
+}
+.editing .row [role="menu"] {
+  right: auto;
+  left: 0;
+}
+.lines li.heading-line {
+  padding: 2rem 0 0.6rem; /* the same space as a printed group heading */
+  text-indent: 0;
+  list-style: none;
+  font-family: var(--font-accent);
+  font-size: 1.375rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.lines li.heading-line:first-child {
+  padding-top: 0.9rem;
+}
+/* Short lines sit in their paragraph's line, as the printed text does. */
+.facts .text,
+.category .text {
+  display: inline-block;
+  min-width: 6rem;
+}
+.reading .error {
+  margin: 0.4rem 0 0;
+}
+.page-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.page-tools button {
+  padding-left: 0;
+  padding-right: 0;
+}
+.page-tools .inline {
+  margin-left: auto;
+  color: var(--quiet);
+}
+.reading figcaption:has(.photo-edit) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.reading figcaption .text {
+  flex: 1;
+}
+.photo-edit {
+  flex: none;
+  color: var(--quiet);
+}
+.lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.links [role="status"] {
+  margin-right: 0.5rem;
+  line-height: 1.2;
+  text-align: right;
+}
+
+/* Recipe page. It sizes itself to the space it's given, since it can sit beside the list. */
+.reading {
+  container-type: inline-size;
+  overflow-wrap: break-word;
+}
+.reading h1 {
+  max-width: 14em;
+  font-size: clamp(2.5rem, 1.75rem + 4cqi, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.category {
+  margin: 0 0 0.6rem;
+  color: var(--quiet);
+}
+.blurb {
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.4375rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+  white-space: pre-line;
+}
+.facts {
+  margin: 1.75rem 0 0;
+}
+.facts strong {
+  display: block;
+  font-weight: 500;
+}
+.facts > span {
+  color: var(--quiet);
+}
+.reading figure {
+  margin: 0 0 2.5rem;
+}
+.spread + figure {
+  margin-top: 3.5rem;
+}
+.reading figure img {
+  display: block;
+  width: 100%;
+  max-height: 34rem;
+  object-fit: cover;
+}
+.reading figcaption {
+  margin-top: 0.5rem;
+  color: var(--quiet);
+}
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+  gap: 4.5rem;
+  margin-top: 3.5rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--line);
+}
+.spread section {
+  padding: 0;
+}
+.spread h3 {
+  margin: 2rem 0 0.6rem;
+}
+.lines + h2,
+div + h2 {
+  margin-top: 3rem;
+}
+.lines {
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fraction {
+  font-variant-numeric: lining-nums diagonal-fractions;
+}
+h3 + .lines {
+  margin-top: 0;
+}
+/* Long lines hang, so each ingredient still starts at the margin. */
+.lines li {
+  padding: 0 0 0.65rem 1.25rem;
+  line-height: 1.4;
+  text-indent: -1.25rem;
+}
+ol.lines {
+  padding-left: 1.5rem;
+  list-style: decimal;
+}
+ol.lines li {
+  padding-left: 0.25rem;
+  text-indent: 0;
+}
+.steps {
+  max-width: 34rem;
+  margin: 1.1rem 0 0;
+  padding: 0 0 0 1.5rem;
+  list-style: decimal;
+}
+.steps li {
+  padding-left: 0.35rem;
+}
+.steps li::marker {
+  color: var(--quiet);
+}
+.steps li {
+  padding-bottom: 1.35rem;
+  white-space: pre-line;
+}
+.scale {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0.75rem 0 0 -0.6rem;
+}
+.scale legend,
+.scale input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.scale span {
+  display: block;
+  padding: 0.3rem 0.6rem;
+  color: var(--quiet);
+  cursor: pointer;
+}
+.scale :checked + span {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.scale :focus-visible + span {
+  outline: 2px solid var(--blue);
+}
+.scale-note {
+  margin: 0.25rem 0 0;
+  line-height: 1.3;
+}
+
+@container (max-width: 41rem) {
+  .spread {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    margin-top: 2.5rem;
+    padding-top: 2.5rem;
+  }
+}
+@media (pointer: coarse) {
+  .browse li button {
+    padding: 0.55rem 0;
+  }
+}
+@media (max-width: 36rem) {
+  /* Phones have a narrower margin for the grips. */
+  .editing .row .handle {
+    width: 1.4rem;
+  }
+  ul.editing.lines li:not(.heading-line) .tools,
+  .editing .row .tools {
+    left: -1.5rem;
+  }
+  .editing .steps .row .tools {
+    left: -3rem;
+  }
+  dialog {
+    padding: 1.5rem;
+  }
+  fieldset {
+    margin-top: 1.25rem;
+  }
+  .choice {
+    padding: 0.4rem 0;
+  }
+  .actions {
+    margin-top: 1rem;
+  }
+}
+
+@media print {
+  .library .side,
+  .bar,
+  .filed,
+  .scale {
+    display: none;
+  }
+}

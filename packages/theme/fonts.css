@@ -1,0 +1,20 @@
+/*
+ * The only place fonts are chosen. Everywhere else uses var(--font-serif), var(--font-sans)
+ * or var(--font-accent).
+ *
+ * To change one: npm i -w @ulticap/theme @fontsource-variable/<name>, then update its @import
+ * and its variable below.
+ */
+@import "@fontsource-variable/eb-garamond/wght.css";
+@import "@fontsource-variable/cabin/wght.css";
+@import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+
+:root {
+  /* The recipe itself: titles, headings, ingredients, method, and what the author types. */
+  --font-serif: "EB Garamond Variable", Garamond, Georgia, serif;
+  /* The app around it: buttons, links, labels, hints and messages. */
+  --font-sans: "Cabin Variable", "Gill Sans", system-ui, sans-serif;
+  /* A handwritten touch for short asides. Only the italic is loaded, so always pair it with
+     font-style: italic. */
+  --font-accent: "Cormorant Garamond Variable", Garamond, Georgia, serif;
+}
