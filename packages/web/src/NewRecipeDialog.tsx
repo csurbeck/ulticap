@@ -14,9 +14,10 @@ interface NewRecipeDialogProps {
   folder: Folder | undefined;
   onClose: () => void;
   onCreated: (recipeId: string) => void;
+  onBack: () => void;
 }
 
-export function NewRecipeDialog({ folder, onClose, onCreated }: NewRecipeDialogProps) {
+export function NewRecipeDialog({ folder, onClose, onCreated, onBack }: NewRecipeDialogProps) {
   const [title, setTitle] = useState("");
   const [chosen, setChosen] = useState<OptionalSection[]>([]);
   const [error, setError] = useState("");
@@ -42,6 +43,9 @@ export function NewRecipeDialog({ folder, onClose, onCreated }: NewRecipeDialogP
       onSubmit={create}
       actions={
         <>
+          <button type="button" className="back" onClick={onBack}>
+            Back
+          </button>
           <button type="button" onClick={onClose}>
             Cancel
           </button>

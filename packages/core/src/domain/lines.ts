@@ -26,10 +26,11 @@ export function formatIngredientLine({ amount, item, note }: IngredientLine): st
  * Null for a blank line.
  */
 export function parseIngredientLine(text: string): IngredientLine | null {
-  const line = text.replace(/\s+/g, " ").trim();
+  const line = text.replace(/\s+/g, " ").replace(/^[\s,]+/, "").trim();
   if (!line) return null;
 
-  const [head = "", ...rest] = line.split(/\s*,\s*/);
+  // Commas inside brackets, as in "1 cup flour (spooned, then leveled)", don't start the note.
+  const [head = "", ...rest] = line.split(/\s*,\s*(?![^()]*\))/);
   const notes = rest.filter((part) => normalizeText(part) !== "to taste" && part !== "");
   const toTaste = notes.length < rest.filter((part) => part !== "").length || /^to taste\b/i.test(head);
   const note = notes.join(", ") || null;

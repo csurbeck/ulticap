@@ -181,6 +181,15 @@ export function RecipeView({ recipe: entry, folders, onOrganize, onSaved, backLi
               </p>
             )
           )}
+          {recipe.source && (
+            <p className="quiet source">
+              From{" "}
+              <a href={recipe.source.url} target="_blank" rel="noreferrer">
+                {recipe.source.siteName}
+              </a>
+              {recipe.source.author && recipe.source.author !== recipe.source.siteName && `, by ${recipe.source.author}`}
+            </p>
+          )}
           {filedUnder && <p className="quiet filed">{filedUnder}</p>}
         </header>
 
@@ -371,7 +380,7 @@ function PhotoFigure(props: { photo: Photo; editing: boolean; onEdit: () => void
   const { photo, editing, onEdit, onCaption } = props;
   return (
     <figure>
-      <img src={photo.image} alt={photo.alt} />
+      <img src={photo.image} alt={photo.alt} referrerPolicy="no-referrer" />
       {editing ? (
         <figcaption>
           <EditableText

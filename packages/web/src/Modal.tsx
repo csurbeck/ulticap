@@ -5,8 +5,8 @@ interface ModalProps {
   onClose: () => void;
   onSubmit: () => void;
   children: ReactNode;
-  /** The buttons at the bottom. */
-  actions: ReactNode;
+  /** The buttons at the bottom. Without any, a × in the corner closes the window. */
+  actions?: ReactNode;
 }
 
 /** A window over the page, holding one form. Escape closes it. */
@@ -23,7 +23,7 @@ export function Modal({ title, onClose, onSubmit, children, actions }: ModalProp
   }, []);
 
   return (
-    <dialog ref={dialog} aria-labelledby={heading} onCancel={onClose}>
+    <dialog ref={dialog} className={actions ? undefined : "roomy"} aria-labelledby={heading} onCancel={onClose}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -33,7 +33,16 @@ export function Modal({ title, onClose, onSubmit, children, actions }: ModalProp
       >
         <h2 id={heading}>{title}</h2>
         {children}
-        <div className="actions">{actions}</div>
+        {actions ? (
+          <div className="actions">{actions}</div>
+        ) : (
+          // Last, so the window opens with its first choice focused rather than this.
+          <button type="button" className="close" aria-label="Close" onClick={onClose}>
+            <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M2 2l12 12M14 2L2 14" />
+            </svg>
+          </button>
+        )}
       </form>
     </dialog>
   );

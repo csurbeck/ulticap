@@ -9,13 +9,16 @@ else's recipe"), menus and events to come. The design and its decisions are in
 npm workspaces (pnpm isn't installed). Strict TypeScript, Zod, Vitest.
 
 - `packages/core`: schemas, domain logic (amounts, ranges, scaling, line parsing, diff, forks,
-  popular edits, search, folder tree) and repositories (in-memory and localStorage). No DOM or
-  Node APIs: its tsconfig has no DOM lib or Node types, so using them fails the typecheck. The
-  clock, id generator and storage are passed in.
+  popular edits, search, folder tree, reading recipes from web pages) and repositories (in-memory
+  and localStorage). No DOM or Node APIs: its tsconfig has no DOM lib or Node types, so using them
+  fails the typecheck. The clock, id generator and storage are passed in.
 - `packages/db`: Postgres migrations and the popular-edits aggregation, tested on PGlite. There
   is no backend yet.
 - `packages/theme/fonts.css`: the only place fonts are chosen (`--font-serif`, `--font-sans`,
   `--font-accent`). `--font-accent` (Cormorant Garamond) is italic only.
+- `packages/server`: fetches a web page and returns the recipe on it (`POST /api/import`). There's
+  no separate server to run: `packages/web/vite.config.ts` serves it alongside the app. Changes to
+  it, or to `core` code it uses, need the dev server restarted.
 - `packages/web`: the React + Vite prototype. All styling is in `src/styles.css`.
 
 ## Commands
@@ -25,7 +28,9 @@ npm workspaces (pnpm isn't installed). Strict TypeScript, Zod, Vitest.
 
 ## Testing in the browser
 
-The user keeps real recipes in http://localhost:5180's localStorage. Never seed, change or clear
+The user may keep real recipes in http://localhost:5180's localStorage. The Claude app's built-in
+browser appears to keep that in memory only, so restarting the app loses it; a recipe has been lost
+this way. Never describe recipes there as safely saved. Never seed, change or clear
 data there. Test on another local address with its own storage, such as
 http://check.localhost:5180, and clear it afterwards. A browser tab in the background throttles
 animation frames, so a check that waits on one may need the tab in front.
@@ -48,5 +53,5 @@ animation frames, so a check that waits on one may need the tab in front.
 ## Ideas for later
 
 Saving and customizing others' recipes (the logic exists; there are no screens), photo upload
-(photos are web addresses for now), importing from websites, a version history view that merges
+(photos are web addresses for now), a version history view that merges
 autosaved versions, and a policy for forks when an author erases their account.

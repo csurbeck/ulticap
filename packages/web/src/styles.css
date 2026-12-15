@@ -398,8 +398,12 @@ input[type="checkbox"] {
     margin: 0;
   }
 }
+.source,
 .filed {
   margin: 1rem 0 0;
+}
+.source + .filed {
+  margin-top: 0.25rem;
 }
 
 /* Builder dialog */
@@ -453,12 +457,60 @@ legend {
   margin-top: 1.75rem;
 }
 
-.actions .delete {
+.actions .delete,
+.actions .back {
   margin-right: auto;
   padding-left: 0;
+}
+.actions .delete {
   color: var(--error);
 }
+dialog.roomy {
+  width: min(36rem, calc(100vw - 2rem));
+  padding: 3.5rem;
+}
+dialog.roomy h2 {
+  margin-bottom: 2.25rem;
+}
+.close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--quiet);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.tiles button {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1rem;
+  min-height: 10rem;
+  padding: 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.tiles button:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+  text-decoration: none;
+}
+.tiles svg {
+  color: var(--blue);
+}
 dialog .field + .error {
+  margin-top: 0.6rem;
   margin-bottom: 1.25rem;
 }
 dialog .field + .field {
@@ -483,6 +535,10 @@ dialog .field + .field {
 /* Editor */
 .field {
   display: block;
+}
+/* Clear of the focus outline, which sits just outside the input. */
+.field > :is(input, select, textarea) {
+  margin-top: 0.5rem;
 }
 .inline {
   display: flex;
@@ -851,6 +907,12 @@ ol.lines li {
   }
 }
 @media (max-width: 36rem) {
+  dialog.roomy {
+    padding: 2.5rem 1.75rem;
+  }
+  .tiles {
+    gap: 1rem;
+  }
   /* Phones have a narrower margin for the grips. */
   .editing .row .handle {
     width: 1.4rem;

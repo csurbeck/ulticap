@@ -2,17 +2,21 @@ import { folderTree, type Folder, type Tag } from "@ulticap/core";
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { recipeHref, repos, userId, useSideBySide } from "./app.ts";
 import { FolderDialog, TagDialog } from "./LabelDialogs.tsx";
+import { ImportDialog } from "./ImportDialog.tsx";
 import { everything, recipesIn, useLibrary, validView, type Library, type View } from "./library.ts";
 import { MenuButton } from "./MenuButton.tsx";
 import { NewRecipeDialog } from "./NewRecipeDialog.tsx";
 import { OrganizeDialog } from "./OrganizeDialog.tsx";
 import { RecipeView } from "./RecipeView.tsx";
+import { StartDialog } from "./StartDialog.tsx";
 
 /** Kept while the app is open, so coming back from a recipe returns to the same place. */
 let lastView = everything;
 
 type OpenDialog =
+  | { kind: "start" }
   | { kind: "recipe" }
+  | { kind: "import" }
   | { kind: "organize"; recipeId: string; title: string }
   | { kind: "folder"; folder?: Folder }
   | { kind: "tag"; tag: Tag };
@@ -45,6 +49,11 @@ export function RecipeList({ recipeId }: { recipeId: string | null }) {
     if (recipeId && listed.length && !listed.some((r) => r.recipe.id === recipeId)) location.hash = "#/";
   };
   const close = () => setDialog(null);
+  const openNew = async (id: string) => {
+    await reload();
+    close();
+    location.hash = recipeHref(id);
+  };
 
   async function remove(id: string, title: string) {
     if (!confirm(`Delete “${title}”?`)) return;
@@ -60,7 +69,7 @@ export function RecipeList({ recipeId }: { recipeId: string | null }) {
   const openRecipe = library?.recipes.find((r) => r.recipe.id === openId);
   const started = !!library && library.recipes.length + library.folders.length > 0;
   const newRecipe = (
-    <button className="primary" onClick={() => setDialog({ kind: "recipe" })}>
+    <button className="primary" onClick={() => setDialog({ kind: "start" })}>
       New recipe
     </button>
   );
@@ -96,15 +105,28 @@ export function RecipeList({ recipeId }: { recipeId: string | null }) {
 
   const dialogs = (
     <>
+      {dialog?.kind === "start" && (
+        <StartDialog
+          onClose={close}
+          onImport={() => setDialog({ kind: "import" })}
+          onWrite={() => setDialog({ kind: "recipe" })}
+        />
+      )}
       {dialog?.kind === "recipe" && (
         <NewRecipeDialog
           folder={folder}
           onClose={close}
-          onCreated={async (id) => {
-            await reload();
-            close();
-            location.hash = recipeHref(id);
-          }}
+          onCreated={openNew}
+          onBack={() => setDialog({ kind: "start" })}
+        />
+      )}
+      {dialog?.kind === "import" && (
+        <ImportDialog
+          recipes={library?.recipes ?? []}
+          folder={folder}
+          onClose={close}
+          onCreated={openNew}
+          onBack={() => setDialog({ kind: "start" })}
         />
       )}
       {dialog?.kind === "organize" && (
@@ -146,7 +168,7 @@ export function RecipeList({ recipeId }: { recipeId: string | null }) {
       )}
       {library && !started && (
         <div className="empty">
-          <p>Nothing here yet. Write down the first recipe you want to keep.</p>
+          <p>Nothing here yet. Write down the first recipe you want to keep, or import one from a link.</p>
           {newRecipe}
         </div>
       )}
