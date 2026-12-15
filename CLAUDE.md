@@ -45,6 +45,8 @@ animation frames, so a check that waits on one may need the tab in front.
   `EditableText.tsx`, `LineList.tsx`). Each line is text written exactly as the page shows it and
   parsed back by `core/src/domain/lines.ts`; a line ending in a colon starts an ingredient group.
   Changes autosave, and each save is a version. Lock is one setting per browser.
+- Uploaded photos are in IndexedDB (`photos.ts`), and the recipe holds only `upload:<id>`. Clearing
+  test data means clearing both localStorage and the `ulticap` IndexedDB database.
 - The locked page must look identical to the unlocked one. Check spacing in both after any
   style change.
 - The list and the open recipe sit side by side from 48rem (`useSideBySide` in `app.ts` and the
@@ -52,6 +54,6 @@ animation frames, so a check that waits on one may need the tab in front.
 
 ## Ideas for later
 
-Saving and customizing others' recipes (the logic exists; there are no screens), photo upload
-(photos are web addresses for now), a version history view that merges
+Saving and customizing others' recipes (the logic exists; there are no screens), moving
+uploaded photos from the browser to file storage, a version history view that merges
 autosaved versions, and a policy for forks when an author erases their account.

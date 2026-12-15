@@ -3,6 +3,7 @@ import {
   cinnamonTwists,
   describeTime,
   describeYield,
+  duration,
   formatAmount,
   formatEquipmentLine,
   formatIngredientLine,
@@ -139,5 +140,11 @@ describe("time", () => {
   });
   it.each(["a while", "overnight", "10 min, 20 min"])("can't read %j", (text) => {
     expect(parseTime(text)).toBeNull();
+  });
+});
+
+describe("duration", () => {
+  it("gives hours and minutes, leaving out whichever is zero", () => {
+    expect([215, 61, 120, 45, 0].map(duration)).toEqual(["3 hours 35 minutes", "1 hour 1 minute", "2 hours", "45 minutes", ""]);
   });
 });

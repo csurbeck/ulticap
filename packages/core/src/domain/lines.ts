@@ -161,7 +161,8 @@ function readDuration(text: string): number | null {
   return matched && Number.isInteger(Math.round(minutes)) ? Math.round(minutes) : null;
 }
 
-function duration(minutes: number): string {
+/** "3 hours 35 minutes". Empty for zero. */
+export function duration(minutes: number): string {
   const count = (n: number, unit: string) => (n ? `${n} ${unit}${n === 1 ? "" : "s"}` : "");
   return [count(Math.floor(minutes / 60), "hour"), count(minutes % 60, "minute")].filter(Boolean).join(" ");
 }

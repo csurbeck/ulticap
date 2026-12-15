@@ -1,4 +1,4 @@
-import { folderTree, type Folder, type Tag } from "@ulticap/core";
+import { duration, folderTree, type Folder, type Tag } from "@ulticap/core";
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { recipeHref, repos, userId, useSideBySide } from "./app.ts";
 import { FolderDialog, TagDialog } from "./LabelDialogs.tsx";
@@ -343,7 +343,7 @@ function Results(props: {
               <span>
                 {[
                   content.category,
-                  content.time && `${content.time.totalMinutes} min`,
+                  content.time && duration(content.time.totalMinutes),
                   searching && foundIngredients.length
                     ? `with ${foundIngredients.join(", ")}`
                     : `${content.ingredients.length} ingredient${content.ingredients.length === 1 ? "" : "s"}`,

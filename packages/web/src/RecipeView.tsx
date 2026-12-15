@@ -19,6 +19,7 @@ import { EditableText, fractionNodes, type LineRegistry } from "./EditableText.t
 import type { LibraryRecipe } from "./library.ts";
 import { LineList } from "./LineList.tsx";
 import { PhotoDialog } from "./PhotoDialog.tsx";
+import { usePhotoSrc } from "./photos.ts";
 import { useAutosave, type SaveStatus } from "./useAutosave.ts";
 
 const SCALES = [
@@ -378,9 +379,11 @@ function PageTools(props: {
 
 function PhotoFigure(props: { photo: Photo; editing: boolean; onEdit: () => void; onCaption: (label: string) => void }) {
   const { photo, editing, onEdit, onCaption } = props;
+  const src = usePhotoSrc(photo.image);
   return (
     <figure>
-      <img src={photo.image} alt={photo.alt} referrerPolicy="no-referrer" />
+      {src && <img src={src} alt={photo.alt} referrerPolicy="no-referrer" />}
+      {src === null && <p className="quiet photo-missing">This photo was added in another browser, or has been cleared from this one.</p>}
       {editing ? (
         <figcaption>
           <EditableText
