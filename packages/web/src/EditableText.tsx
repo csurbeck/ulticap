@@ -19,7 +19,10 @@ interface EditableTextProps {
   as?: "div" | "span";
   /** How the text looks when it isn't being edited, built from the same characters. */
   display?: (text: string) => Node[];
-  /** Prose such as the blurb takes Enter as a new paragraph. Lines in a list take Shift+Enter. */
+  /**
+   * Allows line breaks. Prose such as the blurb takes Enter as a new paragraph; in a list, such as
+   * the method, Enter starts the next item and Shift+Enter breaks the line within this one.
+   */
   multiline?: boolean;
   /** Called when the cursor leaves, with the text, so it can be tidied. */
   onDone?: (text: string) => void;
@@ -111,7 +114,8 @@ export function EditableText(props: EditableTextProps) {
 
     if (event.key === "Escape") return el.blur();
     if (event.key === "Enter") {
-      if (multiline ? !event.shiftKey : event.shiftKey) return; // a line break, typed as usual
+      const lineBreak = multiline && (p.onSplit ? event.shiftKey : !event.shiftKey);
+      if (lineBreak) return; // typed as usual
       event.preventDefault();
       if (p.onSplit) p.onSplit(text.slice(0, caret), text.slice(caret));
       else el.blur();
