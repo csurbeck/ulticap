@@ -7,6 +7,7 @@ export * from "./domain/fork.ts";
 export * from "./domain/fraction.ts";
 export * from "./domain/import.ts";
 export * from "./domain/lines.ts";
+export * from "./domain/paste.ts";
 export * from "./domain/normalize.ts";
 export * from "./domain/popular-edits.ts";
 export * from "./domain/quantity.ts";

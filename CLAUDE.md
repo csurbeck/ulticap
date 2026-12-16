@@ -9,7 +9,7 @@ else's recipe"), menus and events to come. The design and its decisions are in
 npm workspaces (pnpm isn't installed). Strict TypeScript, Zod, Vitest.
 
 - `packages/core`: schemas, domain logic (amounts, ranges, scaling, line parsing, diff, forks,
-  popular edits, search, folder tree, reading recipes from web pages) and repositories (in-memory
+  popular edits, search, folder tree, reading recipes from web pages and pasted text) and repositories (in-memory
   and localStorage). No DOM or Node APIs: its tsconfig has no DOM lib or Node types, so using them
   fails the typecheck. The clock, id generator and storage are passed in.
 - `packages/db`: Postgres migrations and the popular-edits aggregation, tested on PGlite. There

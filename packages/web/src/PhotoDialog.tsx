@@ -175,7 +175,7 @@ export function PhotoDialog({ photo, onClose, onSave, onDelete }: PhotoDialogPro
       <p id="photo-error" role="alert" className="error">
         {error}
       </p>
-      <p className="photo-source">
+      <p className="text-buttons">
         {(byAddress || preview) && (
           // Takes over the focus when the box it replaces goes away.
           <button type="button" autoFocus={!byAddress} onClick={pick}>

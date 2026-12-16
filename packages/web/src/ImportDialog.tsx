@@ -7,11 +7,14 @@ import { Modal } from "./Modal.tsx";
 const PROBLEMS: Record<ImportFailure, string> = {
   address: "That doesn’t look like a web address. Try copying it from the recipe’s page.",
   unreachable: "That page couldn’t be reached. Check the address, or try again in a moment.",
-  refused: "That site doesn’t let other apps read its pages. You can still copy the recipe into a new one.",
+  refused: "That site doesn’t let other apps read its pages. You can copy the recipe’s text and paste it in instead.",
   missing: "There’s no page at that address. Check that it was copied in full.",
   "not-a-page": "That link isn’t a web page this can read. Try the recipe’s own page.",
-  "no-recipe": "No recipe could be read from that page. You can still copy it into a new one.",
+  "no-recipe": "No recipe could be read from that page. You can copy its text and paste it in instead.",
 };
+
+/** With these, the page may well open in a browser, so the recipe can be copied from there. */
+const CAN_PASTE: ImportFailure[] = ["refused", "no-recipe", "unreachable"];
 
 interface ImportDialogProps {
   recipes: LibraryRecipe[];
@@ -20,11 +23,14 @@ interface ImportDialogProps {
   onClose: () => void;
   onCreated: (recipeId: string) => void;
   onBack: () => void;
+  /** Pasting the recipe's text instead, from the page at this address. */
+  onPaste: (address: string) => void;
 }
 
-export function ImportDialog({ recipes, folder, onClose, onCreated, onBack }: ImportDialogProps) {
+export function ImportDialog({ recipes, folder, onClose, onCreated, onBack, onPaste }: ImportDialogProps) {
   const [address, setAddress] = useState("");
   const [error, setError] = useState("");
+  const [pasteFrom, setPasteFrom] = useState<string | null>(null);
   const [existing, setExisting] = useState<LibraryRecipe | null>(null);
   const [reading, setReading] = useState(false);
   const request = useRef<AbortController | null>(null);
@@ -34,13 +40,16 @@ export function ImportDialog({ recipes, folder, onClose, onCreated, onBack }: Im
     if (reading) return;
     const typed = address.trim();
     setExisting(null);
+    setPasteFrom(null);
     if (!typed) return setError("Paste the recipe’s web address");
     setError("");
     setReading(true);
     const { signal } = (request.current = new AbortController());
+    const url = /^[a-z][a-z\d+.-]*:\/\//i.test(typed) ? typed : `https://${typed}`;
     try {
-      const result = await requestImport(/^[a-z][a-z\d+.-]*:\/\//i.test(typed) ? typed : `https://${typed}`, signal);
+      const result = await requestImport(url, signal);
       if (signal.aborted) return;
+      if (!result || (!result.ok && CAN_PASTE.includes(result.reason))) setPasteFrom(url);
       if (!result) return setError("Importing isn’t working right now. Try again in a moment.");
       if (!result.ok) return setError(PROBLEMS[result.reason]);
 
@@ -90,6 +99,7 @@ export function ImportDialog({ recipes, folder, onClose, onCreated, onBack }: Im
             setAddress(e.target.value);
             setError("");
             setExisting(null);
+            setPasteFrom(null);
           }}
           aria-invalid={!!error}
           aria-describedby="import-error"
@@ -98,6 +108,13 @@ export function ImportDialog({ recipes, folder, onClose, onCreated, onBack }: Im
       <p id="import-error" role="alert" className="error">
         {error}
       </p>
+      {pasteFrom && (
+        <p className="text-buttons">
+          <button type="button" onClick={() => onPaste(pasteFrom)}>
+            Paste the recipe instead
+          </button>
+        </p>
+      )}
       <p role="status" className="unseen">
         {reading && "Reading the recipe"}
       </p>

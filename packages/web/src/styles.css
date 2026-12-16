@@ -466,7 +466,7 @@ legend {
   color: var(--error);
 }
 dialog.roomy {
-  width: min(36rem, calc(100vw - 2rem));
+  width: min(42rem, calc(100vw - 2rem));
   padding: 3.5rem;
 }
 dialog.roomy h2 {
@@ -485,8 +485,8 @@ dialog.roomy h2 {
 }
 .tiles {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
 }
 .tiles button,
 .photo-drop {
@@ -531,13 +531,13 @@ dialog.roomy h2 {
 :is(.photo-drop, .photo-preview) + .error {
   margin-top: 0.6rem;
 }
-.photo-source {
+.text-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1.25rem;
   margin: 0.5rem 0 1.5rem;
 }
-.photo-source button {
+.text-buttons button {
   padding-inline: 0;
   font-size: 0.9375rem;
 }
@@ -553,6 +553,16 @@ dialog .field + .error {
 }
 dialog .field + .field {
   margin-top: 1.25rem;
+}
+/* Grows with what's pasted, up to a point. */
+.paste {
+  min-height: 9rem;
+  max-height: 30dvh;
+  resize: none;
+}
+dialog .found {
+  margin: 0.6rem 0 1.5rem;
+  line-height: 1.4;
 }
 .tags {
   display: flex;
@@ -949,7 +959,12 @@ ol.lines li {
     padding: 2.5rem 1.75rem;
   }
   .tiles {
+    grid-template-columns: 1fr;
     gap: 1rem;
+  }
+  .tiles button {
+    min-height: 7rem;
+    gap: 0.6rem;
   }
   /* Phones have a narrower margin for the grips. */
   .editing .row .handle {

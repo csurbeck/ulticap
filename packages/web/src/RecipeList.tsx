@@ -7,6 +7,7 @@ import { everything, recipesIn, useLibrary, validView, type Library, type View }
 import { MenuButton } from "./MenuButton.tsx";
 import { NewRecipeDialog } from "./NewRecipeDialog.tsx";
 import { OrganizeDialog } from "./OrganizeDialog.tsx";
+import { PasteDialog } from "./PasteDialog.tsx";
 import { RecipeView } from "./RecipeView.tsx";
 import { StartDialog } from "./StartDialog.tsx";
 
@@ -17,6 +18,7 @@ type OpenDialog =
   | { kind: "start" }
   | { kind: "recipe" }
   | { kind: "import" }
+  | { kind: "paste"; address: string }
   | { kind: "organize"; recipeId: string; title: string }
   | { kind: "folder"; folder?: Folder }
   | { kind: "tag"; tag: Tag };
@@ -109,6 +111,7 @@ export function RecipeList({ recipeId }: { recipeId: string | null }) {
         <StartDialog
           onClose={close}
           onImport={() => setDialog({ kind: "import" })}
+          onPaste={() => setDialog({ kind: "paste", address: "" })}
           onWrite={() => setDialog({ kind: "recipe" })}
         />
       )}
@@ -127,6 +130,17 @@ export function RecipeList({ recipeId }: { recipeId: string | null }) {
           onClose={close}
           onCreated={openNew}
           onBack={() => setDialog({ kind: "start" })}
+          onPaste={(address) => setDialog({ kind: "paste", address })}
+        />
+      )}
+      {dialog?.kind === "paste" && (
+        <PasteDialog
+          recipes={library?.recipes ?? []}
+          folder={folder}
+          address={dialog.address}
+          onClose={close}
+          onCreated={openNew}
+          onBack={() => setDialog({ kind: dialog.address ? "import" : "start" })}
         />
       )}
       {dialog?.kind === "organize" && (

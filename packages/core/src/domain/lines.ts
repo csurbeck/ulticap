@@ -100,7 +100,7 @@ export function parseYield(text: string): Yield | null {
     const quantity = parseQuantityRange(serves[1]!);
     return quantity && { ...quantity, label: "servings" };
   }
-  const makes = /^(?:makes|yields?|about)?\s*([\d\s/.½⅓⅔¼¾⅛⅜⅝⅞–—-]+?|\d+\s+to\s+\d+)\s+(\D.*)$/i.exec(line);
+  const makes = /^(?:makes|yields?|about)?\s*(\d+\s+to\s+\d+|[\d\s/.½⅓⅔¼¾⅛⅜⅝⅞–—-]+?)\s+(\D.*)$/i.exec(line);
   if (!makes) return null;
   const quantity = parseQuantityRange(makes[1]!.trim());
   return quantity && { ...quantity, label: makes[2]!.trim() };

@@ -3,11 +3,12 @@ import { Modal } from "./Modal.tsx";
 interface StartDialogProps {
   onClose: () => void;
   onImport: () => void;
+  onPaste: () => void;
   onWrite: () => void;
 }
 
 /** The first step of a new recipe: where it's coming from. */
-export function StartDialog({ onClose, onImport, onWrite }: StartDialogProps) {
+export function StartDialog({ onClose, onImport, onPaste, onWrite }: StartDialogProps) {
   return (
     <Modal title="Add a new recipe:" onClose={onClose} onSubmit={() => {}}>
       <div className="tiles">
@@ -17,6 +18,14 @@ export function StartDialog({ onClose, onImport, onWrite }: StartDialogProps) {
             <path d="M16 12a5 5 0 0 0-7.1 0l-4 4a5 5 0 0 0 7.1 7.1l2-2" />
           </svg>
           Import from link
+        </button>
+        <button type="button" onClick={onPaste}>
+          <svg {...icon}>
+            <path d="M10 5.5H7.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-15a2 2 0 0 0-2-2H18" />
+            <rect x="10" y="3.5" width="8" height="4" rx="1" />
+            <path d="M10 13h8M10 17h8M10 21h4" />
+          </svg>
+          Paste a recipe
         </button>
         <button type="button" onClick={onWrite}>
           <svg {...icon}>
