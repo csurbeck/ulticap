@@ -47,6 +47,10 @@ animation frames, so a check that waits on one may need the tab in front.
   Changes autosave, and each save is a version. Lock is one setting per browser.
 - Uploaded photos are in IndexedDB (`photos.ts`), and the recipe holds only `upload:<id>`. Clearing
   test data means clearing both localStorage and the `ulticap` IndexedDB database.
+- `Routes.tsx` holds the main navigation (`Nav.tsx`: new recipe, recipes, profile), the new recipe
+  windows, and the library and profile that the pages share.
+- A backup file (`core/src/repo/backup.ts`, `web/src/backup.ts`) must stay readable: changing a
+  stored schema means old backups still have to load. Restoring never removes anything.
 - The locked page must look identical to the unlocked one. Check spacing in both after any
   style change.
 - The list and the open recipe sit side by side from 48rem (`useSideBySide` in `app.ts` and the

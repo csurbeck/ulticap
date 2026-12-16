@@ -25,7 +25,7 @@ export function fitWithin(width: number, height: number, max = MAX_SIDE) {
  * Shrinks a chosen file and turns it into a JPEG. Redrawing it also leaves behind what cameras
  * hide in the file, such as where it was taken. Throws if the browser can't read it as an image.
  */
-export async function preparePhoto(file: Blob): Promise<Blob> {
+export async function preparePhoto(file: Blob, maxSide = MAX_SIDE): Promise<Blob> {
   const url = URL.createObjectURL(file);
   try {
     const image = new Image();
@@ -35,7 +35,7 @@ export async function preparePhoto(file: Blob): Promise<Blob> {
       image.onerror = () => reject(new Error("The file isn't an image this browser can read"));
       image.src = url;
     });
-    const { width, height } = fitWithin(image.naturalWidth, image.naturalHeight);
+    const { width, height } = fitWithin(image.naturalWidth, image.naturalHeight, maxSide);
     const canvas = document.createElement("canvas");
     canvas.width = width;
     canvas.height = height;
@@ -83,6 +83,20 @@ export async function storePhoto(blob: Blob): Promise<string> {
   return PREFIX + id;
 }
 
+/** The file behind an "upload:<id>" reference, if it's in this browser. */
+export const readPhoto = (image: string) =>
+  inStore<Blob | undefined>("readonly", (store) => store.get(image.slice(PREFIX.length)));
+
+/** For a profile photo, which has no earlier versions that could still need it. */
+export const deletePhoto = (image: string) =>
+  inStore("readwrite", (store) => store.delete(image.slice(PREFIX.length)));
+
+/** Puts back a photo from a backup, under the reference its recipe already has. */
+export async function restorePhoto(image: string, blob: Blob): Promise<void> {
+  if (await readPhoto(image)) return;
+  await inStore("readwrite", (store) => store.put(blob, image.slice(PREFIX.length)));
+}
+
 /** Addresses the page can show, by reference. Kept while the app is open, so photos don't flicker. */
 const shown = new Map<string, string>();
 
@@ -94,7 +108,7 @@ export function usePhotoSrc(image: string): string | null | undefined {
   useEffect(() => {
     if (!isUpload(image) || shown.has(image)) return;
     let current = true;
-    inStore<Blob | undefined>("readonly", (store) => store.get(image.slice(PREFIX.length))).then(
+    readPhoto(image).then(
       (blob) => {
         if (blob && !shown.has(image)) shown.set(image, URL.createObjectURL(blob));
         if (!current) return;

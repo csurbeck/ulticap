@@ -3,6 +3,7 @@ import {
   changeSchema,
   folderSchema,
   popularEditSchema,
+  profileSchema,
   recipeSchema,
   recipeStatsSchema,
   tagSchema,
@@ -26,6 +27,8 @@ export function memoryStorage(): KeyValueStorage {
 /** One array per Postgres table. */
 export const stateSchema = z.object({
   schemaVersion: z.literal(1),
+  /** Added later, so what was saved before doesn't have it. In Postgres it's part of `users`. */
+  profiles: z.array(profileSchema).default([]),
   recipes: z.array(recipeSchema),
   versions: z.array(versionSchema),
   folders: z.array(folderSchema),
@@ -40,6 +43,7 @@ export type State = z.infer<typeof stateSchema>;
 
 const emptyState = (): State => ({
   schemaVersion: 1,
+  profiles: [],
   recipes: [],
   versions: [],
   folders: [],

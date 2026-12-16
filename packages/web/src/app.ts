@@ -23,7 +23,7 @@ export const sectionInfo: Record<OptionalSection, { name: string; hint: string }
 
 export const saveFailed = "This couldn’t be saved. The browser’s storage may be full or turned off.";
 
-// Navigation: "#/recipe/<id>" opens a recipe, anything else is the list.
+// Navigation: "#/recipe/<id>" opens a recipe, "#/profile" and "#/settings" the profile, anything else is the list.
 
 let currentHash = location.hash;
 
@@ -37,10 +37,10 @@ function subscribe(onChange: () => void) {
 }
 
 /** The recipe that's open. Old "/edit" links still open it, since recipes are edited in place. */
-export function useRoute(): { recipeId: string } | null {
+export function useRoute(): { recipeId: string | null; page: "recipes" | "profile" | "settings" } {
   const hash = useSyncExternalStore(subscribe, () => currentHash);
   const match = /^#\/recipe\/([^/]+)(\/edit)?$/.exec(hash);
-  return match && { recipeId: match[1]! };
+  return { recipeId: match?.[1] ?? null, page: hash === profileHref ? "profile" : hash === settingsHref ? "settings" : "recipes" };
 }
 
 /** There's room for the list and a recipe side by side. Matches the breakpoint in styles.css. */
@@ -56,6 +56,8 @@ export function useSideBySide(): boolean {
   );
 }
 
+export const profileHref = "#/profile";
+export const settingsHref = "#/settings";
 export const recipeHref = (id: string) => `#/recipe/${id}`;
 
 // Locking stops recipes being changed by accident, say while cooking. It's one setting for the

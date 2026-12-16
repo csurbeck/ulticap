@@ -173,6 +173,244 @@ input[type="checkbox"] {
   line-height: 1.2;
 }
 
+/* Main navigation: a pill with a highlight that slides to where you are */
+.top {
+  display: flex;
+  justify-content: center;
+  padding: 1.25rem 1.5rem 0;
+  pointer-events: none; /* only the pill itself is in the way */
+}
+.top.stays {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.main-nav {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(18rem, 100%);
+  height: 3.25rem;
+  padding: 0.25rem;
+  background: #fff;
+  border: 1px solid var(--ink);
+  border-radius: 2rem;
+  pointer-events: auto;
+}
+.main-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0.25rem auto 0.25rem 0.25rem;
+  width: calc((100% - 0.5rem) / 3);
+  background: #ece7df;
+  border-radius: 2rem;
+  transform: translateX(calc(var(--stop) * 100%));
+  transition: transform 260ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.main-nav > * {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 2rem;
+}
+.main-nav > :hover {
+  color: var(--blue);
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1;
+  background: #ddd6cb;
+  border-radius: 50%;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Profile */
+.profile {
+  max-width: 56rem;
+}
+.profile > header {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+  padding: 3.5rem 0 3rem;
+}
+.profile .intro {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.profile .about {
+  max-width: 32rem;
+  line-height: 1.5;
+}
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin: 0.9rem 0 1rem;
+  padding: 0;
+  list-style: none;
+  color: var(--quiet);
+}
+.totals strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.portrait {
+  flex: none;
+  width: 10rem;
+  text-align: center;
+}
+.portrait .circle {
+  display: block;
+  padding: 0;
+  border-radius: 50%;
+}
+.portrait .circle:hover {
+  text-decoration: none;
+}
+.portrait .avatar {
+  width: 10rem;
+  height: 10rem;
+  color: var(--quiet);
+  font-family: var(--font-serif);
+  font-size: 4.5rem;
+  background: #f0ece5;
+}
+.portrait .avatar svg {
+  width: 6rem;
+}
+.portrait .circle + button {
+  margin-top: 0.4rem;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+.tabs a {
+  margin-top: -1px;
+  padding: 1rem 0;
+  color: var(--quiet);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  text-decoration: none;
+  border-top: 2px solid transparent;
+}
+.tabs a:hover {
+  color: var(--blue);
+}
+.tabs a[aria-current] {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 1.25rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.grid a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.grid strong {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 1.3125rem;
+  font-weight: 400;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.grid a:hover strong {
+  color: var(--blue);
+}
+.cover {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  padding: 1.5rem;
+  color: var(--quiet);
+  font-family: var(--font-accent);
+  font-size: 1.375rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  background: #f5f2ed;
+}
+.cover > span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+.cover:has(img) {
+  padding: 0;
+}
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.no-recipes {
+  margin: 3rem 0;
+  text-align: center;
+}
+.profile section {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 0.75rem 2rem;
+  padding: 2.25rem 0;
+}
+.profile section + section {
+  border-top: 1px solid var(--line);
+}
+.profile section p {
+  margin: 0;
+}
+.profile section .aside {
+  color: var(--quiet);
+  font-family: var(--font-accent);
+  font-size: 1.375rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.profile .text-buttons {
+  margin: 1rem 0 0;
+}
+.profile .text-buttons button {
+  font-size: 1rem;
+}
+.profile section :is(.error, [role="status"]):not(:empty) {
+  margin-top: 1rem;
+  line-height: 1.45;
+}
+.profile .choice {
+  padding: 0;
+}
+
 /* Recipe list, set like a contents page */
 .recipes {
   list-style: none;
@@ -293,12 +531,22 @@ input[type="checkbox"] {
     display: flex;
     flex-direction: column;
     max-width: 100rem;
-    height: 100dvh;
+    height: calc(100dvh - 4.75rem); /* below the navigation */
+    margin-top: 0.75rem;
     padding: 0 1.5rem;
   }
+  .top {
+    height: 4rem;
+    padding-top: 0.75rem;
+  }
   .panels > .bar {
-    padding: 1.25rem 0;
-    border-bottom: 1px solid var(--line);
+    position: absolute;
+    top: 0;
+    height: 4.75rem;
+    padding: 0;
+  }
+  .panels .library {
+    border-top: 1px solid var(--line);
   }
   .panels > .bar h1 {
     font-size: 2rem;
@@ -660,6 +908,9 @@ dialog .found {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .main-nav::before {
+    transition: none;
+  }
   .dragging .row {
     transition: none;
   }
@@ -955,6 +1206,34 @@ ol.lines li {
   }
 }
 @media (max-width: 36rem) {
+  .profile > header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 2.5rem 0;
+  }
+  .profile .intro {
+    width: 100%;
+  }
+  .portrait,
+  .portrait .avatar {
+    width: 7rem;
+  }
+  .portrait .avatar {
+    height: 7rem;
+    font-size: 3.25rem;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+  .cover {
+    padding: 0.75rem;
+    font-size: 1.1875rem;
+  }
+  .profile section {
+    grid-template-columns: minmax(0, 1fr);
+  }
   dialog.roomy {
     padding: 2.5rem 1.75rem;
   }
@@ -992,6 +1271,7 @@ ol.lines li {
 }
 
 @media print {
+  .top,
   .library .side,
   .bar,
   .filed,

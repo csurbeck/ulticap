@@ -1,7 +1,9 @@
+import type { Backup, RestoreResult } from "./backup.ts";
 import type { PopularEditsView } from "../domain/popular-edits.ts";
 import type { RecipeContent } from "../schema/content.ts";
 import type {
   Folder,
+  Profile,
   Recipe,
   RecipeSource,
   RecipeStats,
@@ -83,6 +85,19 @@ export interface TagRepository {
   remove(userId: string, tagId: string): Promise<void>;
 }
 
+export interface ProfileRepository {
+  /** Empty if they haven't filled anything in. */
+  get(userId: string): Promise<Profile>;
+  /** Changes only what's given. */
+  save(userId: string, changes: Partial<Omit<Profile, "userId">>): Promise<Profile>;
+}
+
+export interface BackupRepository {
+  take(userId: string): Promise<Backup>;
+  /** Adds what's missing and never takes anything away. All of it is saved, or none. */
+  restore(userId: string, backup: Backup): Promise<RestoreResult>;
+}
+
 /** Background work, not a user action. A server runs process_stats_queue() instead. */
 export interface StatsRefresher {
   /** Recomputes every queued recipe and returns how many there were. */
@@ -93,5 +108,7 @@ export interface Repositories {
   recipes: RecipeRepository;
   folders: FolderRepository;
   tags: TagRepository;
+  profiles: ProfileRepository;
+  backups: BackupRepository;
   stats: StatsRefresher;
 }

@@ -15,6 +15,7 @@ export * from "./domain/scale.ts";
 export * from "./domain/search.ts";
 export * from "./domain/sections.ts";
 export * from "./domain/units.ts";
+export * from "./repo/backup.ts";
 export * from "./repo/errors.ts";
 export * from "./repo/local.ts";
 export * from "./repo/store.ts";

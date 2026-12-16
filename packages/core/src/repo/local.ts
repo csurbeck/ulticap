@@ -10,6 +10,7 @@ import {
 import { contentSchema, type RecipeContent } from "../schema/content.ts";
 import {
   folderSchema,
+  profileSchema,
   sourceSchema,
   tagSchema,
   type Folder,
@@ -18,6 +19,7 @@ import {
   type RecipeVersion,
   type Tag,
 } from "../schema/entities.ts";
+import { profileIn, restoreBackup, takeBackup } from "./backup.ts";
 import { NotAllowedError, NotFoundError, VersionConflictError } from "./errors.ts";
 import { Store, type KeyValueStorage, type State } from "./store.ts";
 import type { Repositories, RecipeWithVersion } from "./types.ts";
@@ -338,6 +340,30 @@ export function createLocalRepositories(options: LocalRepositoryOptions): Reposi
           state.tags = state.tags.filter((t) => t.id !== tagId);
           state.recipeTags = state.recipeTags.filter((t) => t.tagId !== tagId);
         });
+      },
+    },
+
+    profiles: {
+      async get(userId) {
+        return profileIn(store.read(), userId);
+      },
+
+      async save(userId, changes) {
+        return store.update((state) => {
+          const profile = profileSchema.parse({ ...profileIn(state, userId), ...changes, userId });
+          state.profiles = [...state.profiles.filter((p) => p.userId !== userId), profile];
+          return profile;
+        });
+      },
+    },
+
+    backups: {
+      async take(userId) {
+        return takeBackup(store.read(), userId, now());
+      },
+
+      async restore(userId, backup) {
+        return store.update((state) => restoreBackup(state, userId, backup));
       },
     },
 

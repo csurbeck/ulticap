@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { contentSchema, idSchema, type Amount, type Ingredient, type Step } from "./content.ts";
+import { contentSchema, idSchema, photoSchema, type Amount, type Ingredient, type Step } from "./content.ts";
 
 const timestamp = z.string().datetime();
 
@@ -71,6 +71,15 @@ export const folderSchema = z.object({
 
 export const tagSchema = z.object({ id: idSchema, ownerId: idSchema, name: z.string().trim().min(1) });
 
+/** What a person says about themselves. All of it is optional, so it starts out empty. */
+export const profileSchema = z.object({
+  userId: idSchema,
+  name: z.string().trim(),
+  about: z.string().trim(),
+  /** A reference to a stored file, as in a recipe's photos. */
+  photo: photoSchema.shape.image.nullable(),
+});
+
 export const changeFieldSchema = z.enum(["amount", "item", "note", "text", "removed", "added"]);
 
 /** A single field's value, or the whole block for "added" and "removed". */
@@ -116,6 +125,7 @@ export type Recipe = z.infer<typeof recipeSchema>;
 export type RecipeVersion = z.infer<typeof versionSchema>;
 export type Folder = z.infer<typeof folderSchema>;
 export type Tag = z.infer<typeof tagSchema>;
+export type Profile = z.infer<typeof profileSchema>;
 export type ChangeField = z.infer<typeof changeFieldSchema>;
 export type RecipeChange = z.infer<typeof changeSchema>;
 export type PopularEdit = z.infer<typeof popularEditSchema>;

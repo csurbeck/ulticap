@@ -26,7 +26,7 @@ erDiagram
 
 | Table | Fields |
 |---|---|
-| `users` | id, display_name, created_at (stub; auth is out of scope) |
+| `users` | id, display_name, about, photo, created_at (stub; auth is out of scope) |
 | `recipes` | id, owner_id, origin (`authored` / `imported` / `fork`), visibility (`private` / `link` / `public`), share_token, folder_id (null = standalone), head_version_id, parent_id, root_id, base_version_id, is_customized, source_url, source_site_name, source_author, published_at, forks_allowed_at, created_at, updated_at, deleted_at |
 | `recipe_versions` (immutable) | id, recipe_id, number, content (JSONB), created_by, created_at |
 | `folders` | id, owner_id, parent_id, name, position |
@@ -212,4 +212,16 @@ Not built, and nothing here blocks them.
 
 **Photos** (`web/src/photos.ts`). `photos[].image` is either a web address or `upload:<id>`, a file kept in the browser's IndexedDB under that id. Recipes stay small because localStorage only holds about 5 MB. A chosen file is redrawn as a JPEG no more than 2000 pixels on its longest side, which also removes hidden details such as where it was taken. Files aren't deleted with their photo, because earlier versions still point to them; a clean-up would have to check every version. A backend would move the files to file storage, keep the same kind of reference, and need to upload them before a recipe can be shared.
 
-**Known limitations:** Undo works within a line but not across lines that were split, joined or moved. Uploaded photos exist only in the browser they were added in. Step rewrites rarely match word for word, so popular edits will mostly cover ingredients. Text normalization handles case, spacing and Unicode only, so "egg" and "eggs" count as different.
+**Profile** (`web/src/ProfilePage.tsx`). A name, a photo and a few words, all optional, above a grid of the person's recipes. A second tab has backup and the lock setting. Only the person sees any of it. If profiles become public, the top part and the published recipes are what others would see, and backup and settings have to stay private. Locally it's `profiles` in the stored state; in Postgres it's part of `users`. A profile photo is kept like a recipe's, at up to 600 pixels, but is deleted when it's replaced because nothing else points to it.
+
+**Backup and restore** (`core/repo/backup.ts`, `web/src/backup.ts`). A backup is one text file: the first line is JSON with the person's profile, recipes, every version, sections and tags, and each later line is one photo, so photos can be read one at a time. Deleted recipes are left out. Restoring adds what's missing and never removes anything:
+
+- A recipe that isn't here, or was deleted, comes back. If it was changed after the backup, those changes stay.
+- If the backup's history continues from the version here, its later versions are added. If both sides changed, the one here stays and the window names it.
+- A section or tag that was deleted comes back with its recipes in it. One with the same name in the same place is treated as the same. Otherwise filing done here isn't touched.
+- The profile's name, introduction and photo are filled in only where they're empty.
+- The file can come from another browser, where the same person has a different id, so everything restored becomes the current user's.
+
+Photos are restored before recipes, and recipes are saved all at once, so running out of room leaves the recipes as they were. Changes to the stored schemas must still read old backups; a change that can't needs a new `ulticapBackup` number and a conversion.
+
+**Known limitations:** Undo works within a line but not across lines that were split, joined or moved. Uploaded photos exist only in the browser they were added in, unless moved with a backup. Step rewrites rarely match word for word, so popular edits will mostly cover ingredients. Text normalization handles case, spacing and Unicode only, so "egg" and "eggs" count as different.

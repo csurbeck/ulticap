@@ -45,6 +45,8 @@ export async function loadLibrary(): Promise<Library> {
   };
 }
 
+export type SharedLibrary = ReturnType<typeof useLibrary>;
+
 export function useLibrary() {
   const [library, setLibrary] = useState<Library | null>(null);
   const [failed, setFailed] = useState(false);

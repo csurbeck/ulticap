@@ -1,24 +1,23 @@
 import { duration, folderTree, type Folder, type Tag } from "@ulticap/core";
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
-import { recipeHref, repos, userId, useSideBySide } from "./app.ts";
+import { recipeHref, repos, settingsHref, userId, useSideBySide } from "./app.ts";
 import { FolderDialog, TagDialog } from "./LabelDialogs.tsx";
-import { ImportDialog } from "./ImportDialog.tsx";
-import { everything, recipesIn, useLibrary, validView, type Library, type View } from "./library.ts";
+import { everything, recipesIn, validView, type Library, type SharedLibrary, type View } from "./library.ts";
 import { MenuButton } from "./MenuButton.tsx";
-import { NewRecipeDialog } from "./NewRecipeDialog.tsx";
 import { OrganizeDialog } from "./OrganizeDialog.tsx";
-import { PasteDialog } from "./PasteDialog.tsx";
 import { RecipeView } from "./RecipeView.tsx";
-import { StartDialog } from "./StartDialog.tsx";
 
 /** Kept while the app is open, so coming back from a recipe returns to the same place. */
 let lastView = everything;
+/** The folder being looked at, which is where a new recipe goes. */
+export const viewedFolder = () => lastView.folderId;
+
+interface RecipeListProps extends SharedLibrary {
+  recipeId: string | null;
+  onNew: () => void;
+}
 
 type OpenDialog =
-  | { kind: "start" }
-  | { kind: "recipe" }
-  | { kind: "import" }
-  | { kind: "paste"; address: string }
   | { kind: "organize"; recipeId: string; title: string }
   | { kind: "folder"; folder?: Folder }
   | { kind: "tag"; tag: Tag };
@@ -35,10 +34,9 @@ const dots = (
  * The recipe list. With enough room, the chosen recipe is open beside it, or the first one
  * if none is chosen. On a small screen a chosen recipe takes the whole page.
  */
-export function RecipeList({ recipeId }: { recipeId: string | null }) {
+export function RecipeList({ library, failed, reload, replace, recipeId, onNew }: RecipeListProps) {
   const wide = useSideBySide();
   const listScroll = useRef(0);
-  const { library, failed, reload, replace } = useLibrary();
   const [chosenView, setChosenView] = useState(lastView);
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
   const [menuFor, setMenuFor] = useState<string | null>(null);
@@ -51,11 +49,6 @@ export function RecipeList({ recipeId }: { recipeId: string | null }) {
     if (recipeId && listed.length && !listed.some((r) => r.recipe.id === recipeId)) location.hash = "#/";
   };
   const close = () => setDialog(null);
-  const openNew = async (id: string) => {
-    await reload();
-    close();
-    location.hash = recipeHref(id);
-  };
 
   async function remove(id: string, title: string) {
     if (!confirm(`Delete “${title}”?`)) return;
@@ -70,11 +63,6 @@ export function RecipeList({ recipeId }: { recipeId: string | null }) {
   const openId = recipeId ?? (wide ? recipes[0]?.recipe.id : undefined);
   const openRecipe = library?.recipes.find((r) => r.recipe.id === openId);
   const started = !!library && library.recipes.length + library.folders.length > 0;
-  const newRecipe = (
-    <button className="primary" onClick={() => setDialog({ kind: "start" })}>
-      New recipe
-    </button>
-  );
 
   // On a small screen the recipe and the list share the page's scroll position.
   useLayoutEffect(() => {
@@ -107,42 +95,6 @@ export function RecipeList({ recipeId }: { recipeId: string | null }) {
 
   const dialogs = (
     <>
-      {dialog?.kind === "start" && (
-        <StartDialog
-          onClose={close}
-          onImport={() => setDialog({ kind: "import" })}
-          onPaste={() => setDialog({ kind: "paste", address: "" })}
-          onWrite={() => setDialog({ kind: "recipe" })}
-        />
-      )}
-      {dialog?.kind === "recipe" && (
-        <NewRecipeDialog
-          folder={folder}
-          onClose={close}
-          onCreated={openNew}
-          onBack={() => setDialog({ kind: "start" })}
-        />
-      )}
-      {dialog?.kind === "import" && (
-        <ImportDialog
-          recipes={library?.recipes ?? []}
-          folder={folder}
-          onClose={close}
-          onCreated={openNew}
-          onBack={() => setDialog({ kind: "start" })}
-          onPaste={(address) => setDialog({ kind: "paste", address })}
-        />
-      )}
-      {dialog?.kind === "paste" && (
-        <PasteDialog
-          recipes={library?.recipes ?? []}
-          folder={folder}
-          address={dialog.address}
-          onClose={close}
-          onCreated={openNew}
-          onBack={() => setDialog({ kind: dialog.address ? "import" : "start" })}
-        />
-      )}
       {dialog?.kind === "organize" && (
         <OrganizeDialog recipeId={dialog.recipeId} title={dialog.title} onClose={close} onSaved={reload} />
       )}
@@ -172,7 +124,6 @@ export function RecipeList({ recipeId }: { recipeId: string | null }) {
     <main className={wide && started ? "panels" : undefined}>
       <header className="bar">
         <h1>Your recipes</h1>
-        {started && newRecipe}
       </header>
 
       {failed && (
@@ -183,7 +134,12 @@ export function RecipeList({ recipeId }: { recipeId: string | null }) {
       {library && !started && (
         <div className="empty">
           <p>Nothing here yet. Write down the first recipe you want to keep, or import one from a link.</p>
-          {newRecipe}
+          <button className="primary" onClick={onNew}>
+            New recipe
+          </button>
+          <p className="quiet">
+            Have a backup? <a href={settingsHref}>Restore it</a>
+          </p>
         </div>
       )}
 
